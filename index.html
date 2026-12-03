@@ -48,37 +48,37 @@
       border-bottom: 1px solid var(--border-strong);
     }
     .nav-container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .brand-mark { display: flex; flex-direction: column; text-decoration: none; color: var(--ink-primary); }
     .brand-mark .org { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--csg-navy); }
     .brand-mark .sub { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 600; }
-    .stepper-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stepper-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .step-link {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      text-decoration: none; color: var(--ink-secondary); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+      text-decoration: none; color: var(--ink-secondary); font-size: 12.5px; font-weight: 500;
       border-radius: 999px; transition: all 0.18s ease; border: 1px solid transparent;
     }
     .step-link .dot {
-      width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--ink-muted);
+      width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--ink-muted);
       display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
     }
     .step-link:hover { color: var(--csg-royal); background: var(--bg-subtle); }
     .step-link.active { color: var(--csg-royal); background: var(--csg-royal-light); border-color: rgba(0, 86, 179, 0.25); font-weight: 600; }
     .step-link.active .dot { background: var(--csg-royal); border-color: var(--csg-royal); color: #FFFFFF; }
-    .step-connector { width: 16px; height: 1px; background: var(--border-light); }
+    .step-connector { width: 12px; height: 1px; background: var(--border-light); }
 
     /* Hero */
     .hero { background-color: var(--bg-hero); border-bottom: 1px solid var(--border-strong); }
     .hero-inner {
-      max-width: 1100px; margin: 0 auto; padding: 48px 24px 44px;
+      max-width: 1140px; margin: 0 auto; padding: 48px 24px 44px;
       display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 28px; align-items: center;
     }
     .hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--csg-royal); margin-bottom: 10px; }
@@ -89,7 +89,7 @@
     .hero-circles svg { width: 200px; height: 200px; opacity: 0.85; }
 
     /* Main Content */
-    main.content-wrap { max-width: 1100px; margin: 0 auto; padding: 36px 24px 88px; }
+    main.content-wrap { max-width: 1140px; margin: 0 auto; padding: 36px 24px 88px; }
     section.page-section { display: none; animation: fadeIn 0.2s ease; }
     section.page-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -139,6 +139,42 @@
       gap: 6px 24px;
     }
     .seat-overview-box li { font-size: 14px; color: var(--ink-secondary); }
+
+    /* Pipeline Flow Strip for Make */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .flow-step {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flow-step .step-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--csg-royal);
+      margin-bottom: 4px;
+    }
+    .flow-step strong {
+      font-size: 13px;
+      color: var(--ink-primary);
+      display: block;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .flow-step span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
 
     .callout { background: var(--bg-subtle); border-left: 3px solid var(--csg-royal); padding: 14px 18px; margin: 14px 0; font-size: 14px; color: var(--ink-secondary); }
     .callout.warn { background: var(--warn-bg); border-left-color: var(--csg-gold); color: var(--warn-ink); }
@@ -337,8 +373,11 @@
       color: var(--ink-muted);
     }
 
+    @media (max-width: 920px) {
+      .flow-strip { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 820px) {
-      .hero-inner, .grid-4, .grid-2, .seat-overview-box ul { grid-template-columns: 1fr; }
+      .hero-inner, .grid-4, .grid-2, .seat-overview-box ul, .flow-strip { grid-template-columns: 1fr; }
       .hero-circles, .step-connector { display: none; }
     }
   </style>
@@ -367,6 +406,10 @@
         <span class="step-connector"></span>
         <a href="#service" class="step-link" data-nav="service" onclick="navigateTo('service')">
           <span class="dot">4</span> Service Hub (CS)
+        </a>
+        <span class="step-connector"></span>
+        <a href="#automations" class="step-link" data-nav="automations" onclick="navigateTo('automations')">
+          <span class="dot">5</span> Automations (Make)
         </a>
       </nav>
     </div>
@@ -531,6 +574,7 @@
           <a href="#marketing" class="btn-primary" onclick="navigateTo('marketing')">2. Marketing Hub How-Tos &rarr;</a>
           <a href="#sales" class="btn-primary" onclick="navigateTo('sales')">3. Sales Hub How-Tos &rarr;</a>
           <a href="#service" class="btn-primary" onclick="navigateTo('service')">4. Service Hub (Customer Success) &rarr;</a>
+          <a href="#automations" class="btn-primary" onclick="navigateTo('automations')">5. Automations (Make) &rarr;</a>
         </div>
       </div>
     </section>
@@ -597,7 +641,7 @@
               <tr>
                 <td><strong>Forms</strong><br><code class="ui-path">Marketing &gt; Forms</code></td>
                 <td>Web forms that save submissions straight into the CRM.</td>
-                <td>&ldquo;Hire CSG&rdquo; inquiry form on our website.</td>
+                <td>&ldquo;Hire CSG&rdquo; inquiry form on our website (for external Google/MS Forms, see <a href="#automations" onclick="navigateTo('automations')" style="color:var(--csg-royal); font-weight:600;">Make Automations</a>).</td>
                 <td><span class="pill-core">Core Mkt #1</span></td>
               </tr>
               <tr>
@@ -676,7 +720,7 @@
             <span class="toggle-icon">&minus;</span>
           </div>
           <div class="howto-body">
-<p class="howto-why"><strong>What this tool does:</strong> Replaces &ldquo;email us&rdquo; links with a form. Every submission creates a Contact and Company record, so no lead lives only in one student&rsquo;s inbox.</p>
+<p class="howto-why"><strong>What this tool does:</strong> Replaces &ldquo;email us&rdquo; links with a form. Every submission creates a Contact and Company record, so no lead lives only in one student&rsquo;s inbox. <em>(Need to sync an external Google Form or Excel sheet instead? Jump to <a href="#automations" onclick="navigateTo('automations')" style="color:var(--csg-royal); font-weight:600;">Section 05: Automations (Make)</a>.)</em></p>
 <div class="step-subhead">1. How to Set It Up (First-Time Build)</div>
 <ol class="howto-steps">
 <li>Go to <code class="ui-path">Marketing &gt; Forms &gt; Create form</code>.</li>
@@ -1204,7 +1248,7 @@
           CSG sells <strong>Bedrock</strong>, our 10-area business assessment (sales, HR, customer service, IT, and more), either as a <strong>paid standalone assessment</strong> or included at <strong>no extra charge inside a CSG student consulting engagement</strong>. HubSpot is our single system of record: <em>if it isn't in HubSpot, it didn't happen.</em>
         </p>
         <ul>
-          <li><strong>Target &amp; Import:</strong> Score BYU-connected leads (0–100), clean CSVs, and assign one owner per company.</li>
+          <li><strong>Target &amp; Import:</strong> Score BYU-connected leads (0–100), clean CSVs, and assign one owner per company (or automate student intake via <a href="#automations" onclick="navigateTo('automations')" style="color:var(--csg-royal); font-weight:600;">Make</a>).</li>
           <li><strong>6-Touch Cadence:</strong> Run a 3-week multi-channel cadence (LinkedIn, email, Paul's email, phone, text, visit) logged manually same-day.</li>
           <li><strong>15-Min Paul Meeting:</strong> Every positive reply leads to a 15-minute discovery call run by Paul Godfrey presenting the two offers.</li>
           <li><strong>Client Acquisition Pipeline:</strong> Open Deals only after a positive first meeting, maintain a <em>Project brief</em>, and hand off won projects cleanly.</li>
@@ -1258,7 +1302,7 @@
               <tr>
                 <td><strong>Contacts &amp; CSV Import</strong><br><code class="ui-path">CRM &gt; Contacts &gt; Import</code></td>
                 <td>Stores lead records, custom scores, and company associations matched by email &amp; domain.</td>
-                <td>Import cleaned, scored BYU-connected lead lists (~25 leads/person/round).</td>
+                <td>Import cleaned, scored BYU-connected lead lists (~25 leads/person/round) or sync via <a href="#automations" onclick="navigateTo('automations')" style="color:var(--csg-royal); font-weight:600;">Make</a>.</td>
                 <td><span class="pill-core">Core Sales #1</span></td>
               </tr>
               <tr>
@@ -1315,7 +1359,7 @@
           </div>
           <div class="howto-body">
             <p class="howto-why">
-              <strong>What this tool does:</strong> Imports clean, verified contacts matched on email and linked to the right Company via domain. Every lead must meet two hard rules: <strong>(1) a verifiable BYU connection</strong> (grad, former student/faculty/staff, or formal BYU board/mentor role) and <strong>(2) a verified email address</strong>.
+              <strong>What this tool does:</strong> Imports clean, verified contacts matched on email and linked to the right Company via domain. Every lead must meet two hard rules: <strong>(1) a verifiable BYU connection</strong> (grad, former student/faculty/staff, or formal BYU board/mentor role) and <strong>(2) a verified email address</strong>. <em>(Want to automate ongoing student lead entries from Google/MS Forms into HubSpot? See <a href="#automations" onclick="navigateTo('automations')" style="color:var(--csg-royal); font-weight:600;">Section 05: Automations (Make)</a>.)</em>
             </p>
             <div class="step-subhead">1. How to Set It Up (One-Time Custom Properties)</div>
             <ol class="howto-steps">
@@ -1674,7 +1718,7 @@
         </div>
       </div>
 
-      <!-- FIRST BOX (KEPT EXACTLY AS APPROVED) -->
+      <!-- FIRST BOX -->
       <div class="seat-overview-box">
         <h3>Your Role: Customer Success Lead + Operations Director</h3>
         <p style="font-size:14px; color:var(--ink-secondary);">
@@ -2074,6 +2118,397 @@
       </div>
     </section>
 
+    <!-- =====================================================================
+         PAGE 5: AUTOMATIONS WITH MAKE (#automations)
+    ====================================================================== -->
+    <section id="automations" class="page-section">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 05 &bull; Student Lead Intake, Cloud Sync &amp; CRM Automation</span>
+          <h2>Make Automation Playbook</h2>
+        </div>
+        <div class="section-subtitle">
+          Built for CSG's <strong>Operations, Marketing &amp; Sales Leads</strong>. Connect student intake forms, Excel/Google Sheets, Google Docs, and HubSpot without losing data.
+        </div>
+      </div>
+
+      <!-- OVERVIEW BOX + VISUAL DATA PIPELINE -->
+      <div class="seat-overview-box">
+        <h3>End-to-End Intake Automation: Student Form &rarr; Cloud Sheet &rarr; Make &rarr; Google Docs &amp; HubSpot</h3>
+        <p style="font-size:14px; color:var(--ink-secondary);">
+          When a <strong>CSG student</strong> researches a prospect (or meets a warm contact) and submits our internal intake form, <strong>Make</strong> automatically moves that row from the connected spreadsheet into a <strong>Google Docs research brief</strong> and creates &amp; links <strong>both the Company and Contact in HubSpot</strong>—zero manual copy-pasting and zero lost fields.
+        </p>
+
+        <!-- 6-Step Visual Flow Strip -->
+        <div class="flow-strip" aria-label="6-step Make automation pipeline">
+          <div class="flow-step">
+            <span class="step-badge">Step 1 &bull; Intake</span>
+            <strong>Student Form</strong>
+            <span>Google Forms or MS Forms submitted by a CSG student.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-badge">Step 2 &bull; Storage</span>
+            <strong>Cloud Sheet</strong>
+            <span>Auto-saved as a row in Google Sheets or Excel Online.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-badge">Step 3 &bull; Trigger</span>
+            <strong>Make Watch &amp; Clean</strong>
+            <span>Detects new row, validates email, trims spaces.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-badge">Step 4 &bull; Brief</span>
+            <strong>Google Docs</strong>
+            <span>Creates lead research brief &amp; outputs Doc URL.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-badge">Step 5 &bull; CRM</span>
+            <strong>Company + Contact</strong>
+            <span>Upserts Company &amp; Contact in HubSpot and links them.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-badge">Step 6 &bull; Action</span>
+            <strong>Outreach / Task</strong>
+            <span>Creates Touch 1 Task (cold) or sends follow-up (warm).</span>
+          </div>
+        </div>
+
+        <div class="links-strip" style="margin-top:16px; background:#FFFFFF;">
+          <div class="links-strip-title">Make Documentation &amp; CSG Cross-References</div>
+          <ul>
+            <li><span class="badge">Make Help</span> <a href="https://help.make.com/connect-an-application" target="_blank" rel="noopener">Connect an Application in Make (OAuth Connections &amp; Permission Scopes)</a></li>
+            <li><span class="badge">Make Help</span> <a href="https://help.make.com/hubspot-crm" target="_blank" rel="noopener">Make HubSpot CRM App Documentation (Companies, Contacts &amp; Associations)</a></li>
+            <li><span class="badge slides">CSG HubSpot Guide (PDF)</span> <a href="csg-hubspot-guide.pdf" target="_blank" rel="noopener">Pages 2–3: Required CSG Lead Fields, Domain Rules &amp; Deduplication Standards</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CRITICAL WARNING CALLOUT -->
+      <div class="callout warn">
+        <strong>Two Mandatory CSG Automation Guardrails:</strong>
+        (1) <strong>Never connect Make to a personal student login:</strong> Authenticate HubSpot, Google Workspace, and Microsoft 365 using the central <strong>CSG Operations / Shared Account</strong> so the scenario does not break when seniors graduate.
+        (2) <strong>Respect CSG Outreach &amp; Contact Limits:</strong> Cold BYU outreach must stay personalized and follow the <a href="#sales" onclick="navigateTo('sales')" style="color:var(--warn-ink); font-weight:700;">6-Touch Cadence</a> (use Route A: create a HubSpot Task for Touch 1). Only use Route B (automated follow-up email) for warm/inbound contacts, and keep new leads as <em>Non-Marketing Contacts</em> so CSG stays under the <strong>2,000 Marketing Contacts</strong> cap.
+      </div>
+
+      <!-- ARCHITECTURE OVERVIEW TABLE -->
+      <div class="part-block" style="margin-top:28px;">
+        <div class="part-heading">
+          <h3>Make Scenario Blueprint: <span class="blue">Module-by-Module Overview</span></h3>
+          <span class="part-tag">6-Module Build Map</span>
+        </div>
+        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:12px;">
+          Build your scenario in Make in this exact left-to-right order so Company IDs, Contact IDs, and Google Doc links pass cleanly from one module to the next:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Order &amp; Role</th>
+                <th style="width:28%;">Make App &amp; Module</th>
+                <th style="width:42%;">What It Does &amp; Data Protection Rule</th>
+                <th style="width:12%;">Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 1</strong><br>Trigger</td>
+                <td><code class="ui-path">Google Sheets: Watch New Rows</code><br><em>or</em> <code class="ui-path">Microsoft 365 Excel: Watch Table Rows</code></td>
+                <td>Polls the form-linked cloud spreadsheet every 15 minutes for new student entries. <em>(Local desktop .xlsx files cannot be watched.)</em></td>
+                <td><span class="pill-core">Step 1</span></td>
+              </tr>
+              <tr>
+                <td><strong>Filter</strong><br>Quality Gate</td>
+                <td><code class="ui-path">Make Filter (Between M1 &amp; M2)</code></td>
+                <td>Stops empty or broken rows: only proceeds if <code>Email</code> exists, contains <code>@</code>, and <code>Company Name</code> is not blank.</td>
+                <td><span class="pill-core">Step 2</span></td>
+              </tr>
+              <tr>
+                <td><strong>Module 2</strong><br>Briefing Doc</td>
+                <td><code class="ui-path">Google Docs: Create a Document from a Template</code></td>
+                <td>Optional: Generates a 1-page Lead Research Brief in Google Drive from form notes and outputs a shareable <code>Web View Link</code>.</td>
+                <td><span class="pill-optional">Optional</span></td>
+              </tr>
+              <tr>
+                <td><strong>Module 3</strong><br>Company Upsert</td>
+                <td><code class="ui-path">HubSpot CRM: Create or Update a Company</code></td>
+                <td>Matches/creates the <strong>Company</strong> using <code>Company Domain</code> (with email-domain fallback for corporate emails) and sets <code>Company Owner</code>.</td>
+                <td><span class="pill-core">Step 3</span></td>
+              </tr>
+              <tr>
+                <td><strong>Module 4</strong><br>Contact &amp; Link</td>
+                <td><code class="ui-path">HubSpot CRM: Create or Update a Contact</code><br>+ <code class="ui-path">Create an Association</code></td>
+                <td>Upserts the <strong>Contact</strong> on <code>Email</code>, maps CSG Custom Properties, and links <code>Contact ID</code> to <code>Company ID</code>.</td>
+                <td><span class="pill-core">Step 4</span></td>
+              </tr>
+              <tr>
+                <td><strong>Module 5</strong><br>Outreach Router</td>
+                <td><code class="ui-path">Make Router (2 Routes)</code><br>&rarr; <code class="ui-path">Create a Task</code> <em>or</em> <code class="ui-path">Send Email</code></td>
+                <td><strong>Route A (Cold BYU Lead):</strong> Creates dated Touch 1 Task in HubSpot. <strong>Route B (Warm Intro):</strong> Sends follow-up email &amp; logs activity.</td>
+                <td><span class="pill-core">Step 5</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP HOW-TO CARDS -->
+      <div class="part-block" style="margin-bottom:0;">
+        <div class="part-heading">
+          <h3>Step-by-Step Build Guide <span class="blue">(Connections, Mapping &amp; Testing)</span></h3>
+          <span class="part-tag">Follow Cards 1 &rarr; 5 in Order</span>
+        </div>
+
+        <!-- Make Card 1: Connections, OAuth Tokens & Scopes -->
+        <article class="howto-card">
+          <div class="howto-header" onclick="toggleCard(this)">
+            <div>
+              <span class="howto-kicker">Make Menu: Connections &amp; App Permissions (OAuth 2.0 Tokens)</span>
+              <h4>Step 1: Connect Make to HubSpot, Google Workspace &amp; Microsoft 365</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Grant Make secure OAuth access ("tokens" &amp; permission scopes) to read forms/sheets, write Google Docs, and update HubSpot.</p>
+            </div>
+            <span class="toggle-icon">&minus;</span>
+          </div>
+          <div class="howto-body">
+            <p class="howto-why">
+              <strong>How Make handles access:</strong> What people informally call <em>"tokens"</em> are managed in Make as <strong>Connections</strong> powered by <strong>OAuth 2.0</strong> and <strong>Permission Scopes</strong>. If a scope checkbox is left unchecked during login, Make can read data but will fail when trying to create records or documents.
+            </p>
+            <div class="step-subhead">1. Connect HubSpot CRM (Requires Admin / CRM Edit Rights)</div>
+            <ol class="howto-steps">
+              <li>In Make, go to <code class="ui-path">Connections &gt; Add connection</code> (or click <strong>Add</strong> inside any HubSpot module) and choose <strong>HubSpot CRM</strong>.</li>
+              <li>Log in using a HubSpot account that has <strong>Super-Admin</strong> or <strong>App Marketplace + CRM Edit permissions (Contacts, Companies, Tasks, Notes)</strong>. Select the <strong>Cougar Strategy Group</strong> portal and click <strong>Connect app</strong>.</li>
+            </ol>
+            <div class="step-subhead">2. Connect Google Workspace (Sheets, Docs &amp; Drive) or Microsoft 365 (Excel)</div>
+            <ol class="howto-steps">
+              <li><strong>For Google Forms + Sheets + Docs:</strong> Add a <strong>Google</strong> connection using the shared CSG Google account. On the Google consent screen, <strong>check every permission box</strong> (read/write Google Sheets, create/edit Google Docs, view Google Drive folders) so no scope is missing.</li>
+              <li><strong>For Microsoft Forms + Excel:</strong> Save the form-linked Excel workbook in <strong>OneDrive or SharePoint (Excel Online)</strong>—Make cannot read a local <code>.xlsx</code> file saved on a laptop. Format the data range as an official <strong>Excel Table</strong> (<code class="ui-path">Insert &gt; Table</code>) before connecting Make.</li>
+            </ol>
+            <div class="troubleshoot-tip">
+              <strong>If blocked or missing:</strong> If Make shows a <code>403 Forbidden</code> or <code>Insufficient Scopes</code> error, open <code class="ui-path">Make &gt; Connections</code>, click <strong>Reauthorize</strong> on that connection, and accept all requested permissions using a HubSpot Super-Admin or shared CSG account.
+            </div>
+            <div class="links-strip">
+              <div class="links-strip-title">Make Connection Guides</div>
+              <ul>
+                <li><span class="badge">Make Help</span> <a href="https://help.make.com/connect-an-application" target="_blank" rel="noopener">How to Create and Reauthorize App Connections in Make</a></li>
+                <li><span class="badge">Make Help</span> <a href="https://help.make.com/google-sheets" target="_blank" rel="noopener">Connect Google Sheets &amp; Google Docs to Make</a></li>
+                <li><span class="badge">Make Help</span> <a href="https://help.make.com/microsoft-365-excel" target="_blank" rel="noopener">Connect Microsoft 365 Excel (OneDrive / SharePoint) to Make</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Make Card 2: Student Intake Form & Spreadsheet Guardrails -->
+        <article class="howto-card">
+          <div class="howto-header" onclick="toggleCard(this)">
+            <div>
+              <span class="howto-kicker">Source Setup: Student Google Form / MS Form &rarr; Cloud Spreadsheet</span>
+              <h4>Step 2: Structure the Student Intake Form to Prevent Data Loss</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Design the student-facing lead form and spreadsheet columns so every CSG field transfers cleanly.</p>
+            </div>
+            <span class="toggle-icon">&minus;</span>
+          </div>
+          <div class="howto-body">
+            <p class="howto-why">
+              <strong>Why student intake works so well:</strong> Because a <strong>CSG student</strong> fills out the form after researching a prospect on LinkedIn, the form can capture internal CSG fields (Owner, Lead Score, BYU Connection, Credentials, and Outreach Mode) up front so nothing gets lost between the spreadsheet, Google Docs, and HubSpot.
+            </p>
+            <div class="step-subhead">1. Required Questions in Your Student Intake Form</div>
+            <ol class="howto-steps">
+              <li><strong>Lead Owner (Dropdown):</strong> Exact names/emails of active CSG team members so Make assigns the right <em>Contact Owner</em> and <em>Company Owner</em>.</li>
+              <li><strong>Contact Identity (Separate Fields):</strong> <em>First Name</em>, <em>Last Name</em>, <em>Credentials</em> (optional: <code>JD</code>, <code>MD</code>, <code>PhD</code>—never put credentials inside Last Name), <em>Job Title</em>, and <em>Work Email</em> (required).</li>
+              <li><strong>Company Details:</strong> <em>Company Name</em> and <em>Company Website / Domain</em> (e.g., <code>acme.com</code>—essential for creating and linking the Company record in HubSpot).</li>
+              <li><strong>CSG Sales Qualification:</strong> <em>BYU Connection</em>, <em>Lead Score (0–100)</em>, <em>Outreach Round</em> (<code>Round 1</code>, <code>Round 2</code>...), and <em>Personalization Hook / Research Notes</em>.</li>
+              <li><strong>Outreach Mode (Multiple Choice):</strong> Option 1: <code>Cold BYU Cadence (Create Touch 1 Task Only)</code> vs. Option 2: <code>Warm Intro / Event (Send Immediate Follow-Up Email)</code>.</li>
+            </ol>
+            <div class="step-subhead">2. Three Rules to Prevent Broken Mappings</div>
+            <ol class="howto-steps">
+              <li><strong>Freeze Row 1 Headers:</strong> Once connected to Make, <strong>never rename, delete, or reorder columns</strong> in Row 1 of the linked Google Sheet or Excel Table—doing so breaks Make's field pointers.</li>
+              <li><strong>No Blank Divider Rows:</strong> Keep one continuous table with no empty rows between entries.</li>
+              <li><strong>Submit 1 Dummy Row First:</strong> Fill out the form once with sample data before building Make so Make can detect all column headers during setup.</li>
+            </ol>
+            <div class="troubleshoot-tip">
+              <strong>If blocked or missing:</strong> If a new form question does not appear inside Make's mapping panel, open the Trigger module in Make and click <strong>Refresh / Reload fields</strong> after submitting one test row with the new column populated.
+            </div>
+          </div>
+        </article>
+
+        <!-- Make Card 3: Creating & Linking Both Company and Contact in HubSpot -->
+        <article class="howto-card">
+          <div class="howto-header" onclick="toggleCard(this)">
+            <div>
+              <span class="howto-kicker">HubSpot CRM Modules: Company Upsert + Contact Upsert + Association</span>
+              <h4>Step 3: Create &amp; Link Both the Company and Contact in HubSpot</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically create or update the Company record, create or update the Contact, and link them together.</p>
+            </div>
+            <span class="toggle-icon">&minus;</span>
+          </div>
+          <div class="howto-body">
+            <p class="howto-why">
+              <strong>Why 3 modules are required:</strong> Filling out the text property <em>Company Name</em> on a Contact does <strong>not</strong> create a real Company object in HubSpot. To group all contacts, notes, and future Bedrock deals under one organization, Make must upsert the <strong>Company</strong>, upsert the <strong>Contact</strong>, and then create an <strong>Association</strong> between their IDs.
+            </p>
+            <div class="step-subhead">1. Configure the 3 HubSpot Modules in Sequence</div>
+            <ol class="howto-steps">
+              <li><strong>Module 3A — <code class="ui-path">HubSpot CRM: Create or Update a Company</code>:</strong> Map <strong>Company Domain Name</strong> (e.g., <code>acme.com</code>) as the search/deduplication key, plus <strong>Company Name</strong> and <strong>Company Owner</strong>. <em>Smart Fallback:</em> If a student leaves Domain blank, extract it from a corporate email using <code>{{lower(last(split(1.Email; "@")))}}</code>—and add a Filter so free domains (<code>gmail.com</code>, <code>yahoo.com</code>, <code>outlook.com</code>, <code>byu.edu</code>) are never saved as company domains.</li>
+              <li><strong>Module 3B — <code class="ui-path">HubSpot CRM: Create or Update a Contact</code>:</strong> Map <strong>Email</strong> wrapped in <code>{{lower(trim(1.Email))}}</code> as the unique matching key so existing contacts are updated without duplicates. Map all standard and custom fields from the table below.</li>
+              <li><strong>Module 3C — <code class="ui-path">HubSpot CRM: Create an Association</code>:</strong> Set <em>Object Type</em> = <code>Contact</code>, <em>Object ID</em> = <code>Contact ID</code> (from Module 3B), <em>Associated Object Type</em> = <code>Company</code>, and <em>Associated Object ID</em> = <code>Company ID</code> (from Module 3A).</li>
+            </ol>
+
+            <div class="step-subhead">2. Exact Field-Mapping Table (Zero Data Loss Checklist)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Form / Sheet Column</th>
+                    <th style="width:26%;">Make Cleaning Formula</th>
+                    <th style="width:30%;">HubSpot Target Property</th>
+                    <th style="width:20%;">Object &amp; Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>Company Domain</code></td>
+                    <td><code>{{lower(trim(Domain))}}</code></td>
+                    <td><strong>Company domain name</strong></td>
+                    <td>Company (Dedup key)</td>
+                  </tr>
+                  <tr>
+                    <td><code>Company Name</code></td>
+                    <td><code>{{trim(Company)}}</code></td>
+                    <td><strong>Company name</strong></td>
+                    <td>Company &amp; Contact</td>
+                  </tr>
+                  <tr>
+                    <td><code>Email</code></td>
+                    <td><code>{{lower(trim(Email))}}</code></td>
+                    <td><strong>Email</strong></td>
+                    <td>Contact (Dedup key)</td>
+                  </tr>
+                  <tr>
+                    <td><code>First Name</code> / <code>Last Name</code></td>
+                    <td><code>{{trim(First)}}</code> / <code>{{trim(Last)}}</code></td>
+                    <td><strong>First name</strong> / <strong>Last name</strong></td>
+                    <td>Contact (Tokens)</td>
+                  </tr>
+                  <tr>
+                    <td><code>Credentials</code></td>
+                    <td><code>{{trim(Credentials)}}</code></td>
+                    <td><strong>Credentials</strong> (Custom)</td>
+                    <td>Contact (JD, MD, PhD)</td>
+                  </tr>
+                  <tr>
+                    <td><code>Job Title</code></td>
+                    <td><code>{{trim(Title)}}</code></td>
+                    <td><strong>Job title</strong></td>
+                    <td>Contact</td>
+                  </tr>
+                  <tr>
+                    <td><code>Lead Score</code></td>
+                    <td><code>{{parseNumber(Score)}}</code></td>
+                    <td><strong>Lead Score</strong> (Custom, 0–100)</td>
+                    <td>Contact (Priority cutoff)</td>
+                  </tr>
+                  <tr>
+                    <td><code>Outreach Round</code></td>
+                    <td>Exact dropdown match</td>
+                    <td><strong>Outreach Round</strong> (Custom)</td>
+                    <td>Contact (e.g., Round 1)</td>
+                  </tr>
+                  <tr>
+                    <td><code>Student Lead Owner</code></td>
+                    <td>Map to HubSpot User ID</td>
+                    <td><strong>Contact owner</strong> &amp; <strong>Company owner</strong></td>
+                    <td>Contact &amp; Company</td>
+                  </tr>
+                  <tr>
+                    <td>Default Static Value</td>
+                    <td>Set to <code>Open</code> (or <code>New</code>)</td>
+                    <td><strong>Lead status</strong></td>
+                    <td>Contact (Sales tracking)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="troubleshoot-tip">
+              <strong>If blocked or missing:</strong> Dropdown properties in HubSpot (like <em>Outreach Round</em> or <em>Lead Status</em>) require the exact internal option value. If Make rejects a dropdown value, check the internal value under <code class="ui-path">HubSpot Settings &gt; Properties</code>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Make Card 4: Google Docs Research Brief & Automated Outreach Router -->
+        <article class="howto-card">
+          <div class="howto-header" onclick="toggleCard(this)">
+            <div>
+              <span class="howto-kicker">Google Docs + HubSpot Notes + Make Router (2 Outreach Paths)</span>
+              <h4>Step 4: Generate Google Docs Brief &amp; Trigger Outreach</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Save research notes in Google Docs + HubSpot, and either create a Touch 1 Task or send an immediate follow-up.</p>
+            </div>
+            <span class="toggle-icon">&minus;</span>
+          </div>
+          <div class="howto-body">
+            <p class="howto-why">
+              <strong>Keeping data across Docs &amp; HubSpot:</strong> Instead of leaving research notes buried in a spreadsheet row, Make builds a clean Google Doc brief, attaches the link inside HubSpot, and routes the lead according to CSG's Sales Playbook.
+            </p>
+            <div class="step-subhead">1. Create a Google Docs Lead Brief &amp; Pin It to HubSpot</div>
+            <ol class="howto-steps">
+              <li>Create a 1-page template in Google Docs with placeholders: <code>{{Company_Name}}</code>, <code>{{Contact_Name}}</code>, <code>{{BYU_Connection}}</code>, <code>{{Lead_Score}}</code>, and <code>{{Personalization_Hook}}</code>.</li>
+              <li>In Make, add <code class="ui-path">Google Docs: Create a Document from a Template</code>, map the form fields into those placeholders, and save the file in the shared <em>CSG Lead Briefs</em> Drive folder.</li>
+              <li>Add <code class="ui-path">HubSpot CRM: Create an Engagement (Note)</code> associated with both the <strong>Contact ID</strong> and <strong>Company ID</strong>, pasting the <code>Personalization Hook</code> and the Google Doc's <code>Web View Link</code>.</li>
+            </ol>
+            <div class="step-subhead">2. Add a Make Router for Outreach (2 Paths)</div>
+            <ol class="howto-steps">
+              <li><strong>Route A — Cold BYU Outreach (Filter: <code>Outreach Mode = Cold BYU Cadence</code>):</strong> Add <code class="ui-path">HubSpot CRM: Create a Task</code> assigned to the <strong>Student Lead Owner</strong>, titled <code>Touch 1: LinkedIn Note (&lt;200 chars) + Student Email — {{Company_Name}}</code>, with due date set to the next <strong>Thursday 5–9 PM or Saturday</strong> send window.</li>
+              <li><strong>Route B — Warm Intro / Event Follow-Up (Filter: <code>Outreach Mode = Warm Intro</code>):</strong> Add <code class="ui-path">Gmail / Microsoft 365 Email: Send an Email</code> using a pre-approved personalized template, log the sent email via <code class="ui-path">HubSpot CRM: Create an Engagement (Email)</code>, update <code>Lead Status = Attempted to Contact</code>, and create a follow-up Task for 3 business days later.</li>
+            </ol>
+            <div class="troubleshoot-tip">
+              <strong>Why we split Route A and Route B:</strong> Per the <a href="csg-sales-playbook.pdf" target="_blank" rel="noopener" style="color:var(--warn-ink); font-weight:700;">CSG Sales Playbook</a>, cold BYU outreach requires custom opening lines and strict Thursday/Saturday send windows—Route A ensures zero robotic cold blasts while guaranteeing every lead gets a dated task.
+            </div>
+          </div>
+        </article>
+
+        <!-- Make Card 5: Testing, Error Handlers & Semester Handoff -->
+        <article class="howto-card">
+          <div class="howto-header" onclick="toggleCard(this)">
+            <div>
+              <span class="howto-kicker">Make Quality Control: Error Handlers, Execution Logs &amp; Scheduling</span>
+              <h4>Step 5: Test End-to-End, Add Error Alerts &amp; Hand Off Cleanly</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Verify zero data loss before going live, catch API errors automatically, and document the scenario for next semester.</p>
+            </div>
+            <span class="toggle-icon">&minus;</span>
+          </div>
+          <div class="howto-body">
+            <p class="howto-why">
+              <strong>Never turn a Make scenario ON without testing:</strong> A single unmapped field or expired permission can silently skip student submissions if no error handler is attached.
+            </p>
+            <div class="step-subhead">1. Add an Error Handler (So No Lead Is Ever Lost Silently)</div>
+            <ol class="howto-steps">
+              <li>Right-click the <code class="ui-path">HubSpot CRM: Create or Update a Contact</code> module &rarr; select <strong>Add error handler</strong> &rarr; choose <code class="ui-path">Gmail / Email: Send an Email</code> (or Slack).</li>
+              <li>Configure it to email the <strong>Operations / Sales Tech Lead</strong> whenever a row fails, including the row's <code>Email</code>, <code>Company Name</code>, and Make's <code>Error Message</code> so it can be fixed immediately.</li>
+            </ol>
+            <div class="step-subhead">2. 4-Point Pre-Launch Verification &amp; Semester Handoff</div>
+            <ol class="howto-steps">
+              <li><strong>Run Once Test:</strong> Submit 1 realistic test entry in the Student Form, click <strong>Run once</strong> in Make, and open every green bubble's <strong>Input / Output</strong> inspector to verify every field transferred.</li>
+              <li><strong>Audit HubSpot Records:</strong> Open HubSpot (<code class="ui-path">CRM &gt; Companies</code> and <code class="ui-path">CRM &gt; Contacts</code>) and verify: (a) Company was created/matched, (b) Contact is associated with that Company, (c) <em>Lead Score</em>, <em>Credentials</em>, <em>Outreach Round</em>, and <em>Owner</em> populated, and (d) Note + Task/Email appeared. Delete the test record afterward.</li>
+              <li><strong>Activate Scheduling:</strong> Switch the scenario toggle to <strong>ON</strong> (bottom-left in Make) and set polling to every <strong>15 minutes</strong>.</li>
+              <li><strong>End-of-Semester Handoff:</strong> Record the Make scenario URL, shared CSG login credentials, and protected spreadsheet link in the Playbook handoff notes so incoming students never overwrite Row 1 headers.</li>
+            </ol>
+            <div class="links-strip">
+              <div class="links-strip-title">Make Troubleshooting &amp; Error Handling Guides</div>
+              <ul>
+                <li><span class="badge">Make Help</span> <a href="https://help.make.com/overview-of-error-handling" target="_blank" rel="noopener">Overview of Error Handling Directives in Make</a></li>
+                <li><span class="badge">Make Help</span> <a href="https://help.make.com/scenario-execution-history" target="_blank" rel="noopener">Inspect Scenario Execution History &amp; Input/Output Bundles</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="edit-bar">
+        <span><strong>Automations Team Editing Tip:</strong> Want to document another Make scenario (e.g., Survey-to-HubSpot)? Copy the clean card template and paste it above.</span>
+        <div>
+          <button class="btn-outline" onclick="copySimpleCard('Make')">Copy Card HTML Template</button>
+          <span id="copy-msg-Make" style="margin-left:8px; font-weight:600; color:var(--success-ink);"></span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="editorial-footer">
@@ -2082,7 +2517,7 @@
 
   <script>
     function navigateTo(sectionId) {
-      const validSections = ['home', 'marketing', 'sales', 'service'];
+      const validSections = ['home', 'marketing', 'sales', 'service', 'automations'];
       const target = validSections.includes(sectionId) ? sectionId : 'home';
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.toggle('active', sec.id === target));
       document.querySelectorAll('.step-link').forEach(link => link.classList.toggle('active', link.getAttribute('data-nav') === target));
@@ -2109,9 +2544,9 @@
       const snippet = `<article class="howto-card">
   <div class="howto-header" onclick="toggleCard(this)">
     <div>
-      <span class="howto-kicker">HubSpot Menu: [Menu &gt; Submenu]</span>
-      <h4>[Tool / Feature Name]</h4>
-      <p class="howto-goal"><strong>What do I want to do?</strong> [Write specific goal here, e.g., Send a campaign or track a deal.]</p>
+      <span class="howto-kicker">HubSpot / Make Menu: [Menu &gt; Submenu]</span>
+      <h4>[Tool / Scenario Name]</h4>
+      <p class="howto-goal"><strong>What do I want to do?</strong> [Write specific goal here, e.g., Sync a form or track a deal.]</p>
     </div>
     <span class="toggle-icon">&minus;</span>
   </div>
@@ -2123,13 +2558,12 @@
       <li>[Publish / launch / check results].</li>
     </ol>
     <div class="troubleshoot-tip">
-      <strong>If blocked or missing:</strong> [Note which seat is needed and which permission to request under <code class="ui-path">Settings &gt; Users &amp; Teams</code>.]
+      <strong>If blocked or missing:</strong> [Note which seat or connection scope is needed.]
     </div>
     <div class="links-strip">
-      <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
+      <div class="links-strip-title">Helpful Guides &amp; Documentation Links</div>
       <ul>
-        <li><span class="badge">Knowledge Base</span> <a href="https://knowledge.hubspot.com/" target="_blank" rel="noopener">[Guide Title]</a></li>
-        <li><span class="badge video">Academy</span> <a href="https://academy.hubspot.com/" target="_blank" rel="noopener">[Video / Lesson Title]</a></li>
+        <li><span class="badge">Guide</span> <a href="https://knowledge.hubspot.com/" target="_blank" rel="noopener">[Guide Title]</a></li>
       </ul>
     </div>
   </div>
@@ -2142,4 +2576,3 @@
   </script>
 </body>
 </html>
-```[cite: 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
