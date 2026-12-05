@@ -2078,73 +2078,6 @@
         </article>
       </div>
     </section>
-
-  </main>
-
-  <footer class="editorial-footer">
-    Cougar Strategy Group (CSG) &bull; HubSpot Quick-Start Playbook &bull; Built for Incoming Student Teams
-  </footer>
-
-  <script>
-    function navigateTo(sectionId) {
-      const validSections = ['home', 'marketing', 'sales', 'service', 'automations'];
-      const target = validSections.includes(sectionId) ? sectionId : 'home';
-      document.querySelectorAll('.page-section').forEach(sec => sec.classList.toggle('active', sec.id === target));
-      document.querySelectorAll('.step-link').forEach(link => link.classList.toggle('active', link.getAttribute('data-nav') === target));
-      if (window.location.hash !== '#' + target) history.replaceState(null, '', '#' + target);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash) navigateTo(hash);
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      navigateTo(window.location.hash.replace('#', '') || 'home');
-    });
-
-    function toggleCard(headerEl) {
-      const card = headerEl.closest('.howto-card');
-      card.classList.toggle('collapsed');
-      headerEl.querySelector('.toggle-icon').textContent = card.classList.contains('collapsed') ? '+' : '\u2212';
-    }
-
-    function copySimpleCard(hubName) {
-      const snippet = `<article class="howto-card">
-  <div class="howto-header" onclick="toggleCard(this)">
-    <div>
-      <span class="howto-kicker">HubSpot Menu: [Menu &gt; Submenu]</span>
-      <h4>[Tool / Feature Name]</h4>
-      <p class="howto-goal"><strong>What do I want to do?</strong> [Write specific goal here, e.g., Send a campaign or track a deal.]</p>
-    </div>
-    <span class="toggle-icon">&minus;</span>
-  </div>
-  <div class="howto-body">
-    <p class="howto-why"><strong>What this tool does:</strong> [1 short sentence explaining what this feature does for CSG.]</p>
-    <ol class="howto-steps">
-      <li>Go to <code class="ui-path">[Menu &gt; Submenu]</code> and click <strong>[Button]</strong>.</li>
-      <li>[Enter required fields / configure settings].</li>
-      <li>[Publish / launch / check results].</li>
-    </ol>
-    <div class="troubleshoot-tip">
-      <strong>If blocked or missing:</strong> [Note which seat is needed and which permission to request under <code class="ui-path">Settings &gt; Users &amp; Teams</code>.]
-    </div>
-    <div class="links-strip">
-      <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-      <ul>
-        <li><span class="badge">Knowledge Base</span> <a href="https://knowledge.hubspot.com/" target="_blank" rel="noopener">[Guide Title]</a></li>
-        <li><span class="badge video">Academy</span> <a href="https://academy.hubspot.com/" target="_blank" rel="noopener">[Video / Lesson Title]</a></li>
-      </ul>
-    </div>
-  </div>
-</article>`;
-      navigator.clipboard.writeText(snippet).then(() => {
-        const msg = document.getElementById(`copy-msg-${hubName}`);
-        if (msg) msg.textContent = 'Copied to clipboard!';
-      });
-    }
-  </script>
 <!-- =====================================================================
          PAGE 5: MAKE AUTOMATIONS PLAYBOOK (#automations)
     ====================================================================== -->
@@ -2626,5 +2559,72 @@
         </article>
       </div>
     </section>
+  </main>
+
+  <footer class="editorial-footer">
+    Cougar Strategy Group (CSG) &bull; HubSpot Quick-Start Playbook &bull; Built for Incoming Student Teams
+  </footer>
+
+  <script>
+    function navigateTo(sectionId) {
+      const validSections = ['home', 'marketing', 'sales', 'service', 'automations'];
+      const target = validSections.includes(sectionId) ? sectionId : 'home';
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.toggle('active', sec.id === target));
+      document.querySelectorAll('.step-link').forEach(link => link.classList.toggle('active', link.getAttribute('data-nav') === target));
+      if (window.location.hash !== '#' + target) history.replaceState(null, '', '#' + target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) navigateTo(hash);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo(window.location.hash.replace('#', '') || 'home');
+    });
+
+    function toggleCard(headerEl) {
+      const card = headerEl.closest('.howto-card');
+      card.classList.toggle('collapsed');
+      headerEl.querySelector('.toggle-icon').textContent = card.classList.contains('collapsed') ? '+' : '\u2212';
+    }
+
+    function copySimpleCard(hubName) {
+      const snippet = `<article class="howto-card">
+  <div class="howto-header" onclick="toggleCard(this)">
+    <div>
+      <span class="howto-kicker">HubSpot Menu: [Menu &gt; Submenu]</span>
+      <h4>[Tool / Feature Name]</h4>
+      <p class="howto-goal"><strong>What do I want to do?</strong> [Write specific goal here, e.g., Send a campaign or track a deal.]</p>
+    </div>
+    <span class="toggle-icon">&minus;</span>
+  </div>
+  <div class="howto-body">
+    <p class="howto-why"><strong>What this tool does:</strong> [1 short sentence explaining what this feature does for CSG.]</p>
+    <ol class="howto-steps">
+      <li>Go to <code class="ui-path">[Menu &gt; Submenu]</code> and click <strong>[Button]</strong>.</li>
+      <li>[Enter required fields / configure settings].</li>
+      <li>[Publish / launch / check results].</li>
+    </ol>
+    <div class="troubleshoot-tip">
+      <strong>If blocked or missing:</strong> [Note which seat is needed and which permission to request under <code class="ui-path">Settings &gt; Users &amp; Teams</code>.]
+    </div>
+    <div class="links-strip">
+      <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
+      <ul>
+        <li><span class="badge">Knowledge Base</span> <a href="https://knowledge.hubspot.com/" target="_blank" rel="noopener">[Guide Title]</a></li>
+        <li><span class="badge video">Academy</span> <a href="https://academy.hubspot.com/" target="_blank" rel="noopener">[Video / Lesson Title]</a></li>
+      </ul>
+    </div>
+  </div>
+</article>`;
+      navigator.clipboard.writeText(snippet).then(() => {
+        const msg = document.getElementById(`copy-msg-${hubName}`);
+        if (msg) msg.textContent = 'Copied to clipboard!';
+      });
+    }
+  </script>
+
   </body>
 </html>
