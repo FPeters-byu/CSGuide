@@ -2079,78 +2079,231 @@
       </div>
     </section>
 <!-- =====================================================================
-         PAGE 5: MAKE AUTOMATIONS PLAYBOOK (#automations)
+         PAGE 5: MAKE BEGINNER'S GUIDE & AUTOMATION PLAYBOOK (#automations)
     ====================================================================== -->
     <section id="automations" class="page-section">
       <div class="section-header">
         <div>
-          <span class="section-num">Section 05 &bull; Cross-Hub Workflow Automation</span>
-          <h2>Automations (Make Playbook)</h2>
+          <span class="section-num">Section 05 &bull; Beginner-Friendly Automation Manual</span>
+          <h2>Make Beginner&rsquo;s Guide &amp; HubSpot Automation</h2>
         </div>
         <div class="section-subtitle">
-          Connect student intake forms, spreadsheets, document generators, Box/Teams storage, and HubSpot CRM automatically&mdash;eliminating manual data entry while enforcing CSG&rsquo;s 2,000-contact limit and sales cadence rules.
+          How to connect forms, spreadsheets, documents, Box &amp; HubSpot CRM without writing any code. Built for first-time Make users and incoming CSG student consultants.
         </div>
       </div>
 
-      <!-- PART A: OVERVIEW & ARCHITECTURE -->
+      <!-- INTRO OVERVIEW BOX -->
+      <div class="seat-overview-box">
+        <h3>1. What Is Make &amp; How Does It Actually Work? (Zero Coding Required)</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:10px;">
+          If you have never opened <strong>Make</strong> (formerly Integromat) before, think of it as an <strong>invisible digital assistant</strong> that connects the apps CSG uses every day&mdash;Google Forms, Microsoft Excel, Google Sheets, HubSpot CRM, Box, Word/PandaDoc, and Slack&mdash;so you never have to copy and paste data by hand.
+        </p>
+        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:10px;">
+          <strong>What you see on your screen:</strong> When you open Make, you see a blank white workspace (canvas). You build an automation by clicking a big <strong>+</strong> button to place round, colorful app bubbles on the screen and connecting them from left to right with dotted lines&mdash;just like drawing a flowchart on a whiteboard:
+          <br><code class="ui-path">[1. Form / Sheet Bubble] &rarr; [2. HubSpot Company Bubble] &rarr; [3. HubSpot Contact Bubble] &rarr; [4. Task / Email Bubble]</code>
+        </p>
+        <ul>
+          <li><strong>Eliminate Manual Lead Entry:</strong> Automatically creates linked Company + Contact records in HubSpot and assigns a follow-up task from student intake forms&mdash;saving 5&ndash;10 minutes per lead.</li>
+          <li><strong>Create Client Folders &amp; Engagement Letters:</strong> When a Deal moves to <em>Closed Won</em>, Make builds a standardized folder in Box, fills an Engagement Letter template, and pins the link in HubSpot.</li>
+          <li><strong>Send Weekly Leadership Summaries:</strong> Every Friday morning, Make checks all active client Health Scores in HubSpot and posts a clean digest to Slack/Email for Paul Godfrey and the Operations Director.</li>
+          <li><strong>Protect Data Quality &amp; Prevent Duplicates:</strong> Before saving anything to HubSpot, Make checks whether a company or person already exists and updates the record instead of creating duplicates.</li>
+        </ul>
+
+        <div class="links-strip" style="margin-top:14px; background:#FFFFFF;">
+          <div class="links-strip-title">Start Here: Free Make Training &amp; Official Guides</div>
+          <ul>
+            <li><span class="badge video">Academy (~45 min)</span> <a href="https://academy.make.com/" target="_blank" rel="noopener">Make Academy: Make Basics (Foundation, Filters &amp; Routers)</a> &mdash; recommended free course before building from scratch</li>
+            <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/app/hubspot-crm" target="_blank" rel="noopener">Make Help: HubSpot CRM Module Guide</a></li>
+            <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/app/box" target="_blank" rel="noopener">Make Help: Box Folders, Uploads &amp; Shared Links</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Golden CSG Account Rule (Read Before Connecting!):</strong>
+        Never connect HubSpot, Google Workspace, Microsoft 365, or Box inside Make using a personal student email address. When students graduate in Week 13/14, personal accounts are deactivated and every automation breaks. <strong>Always log in using the shared CSG Operations Service Account.</strong>
+      </div>
+
+      <!-- PART A: PLAIN-ENGLISH DICTIONARY & HUBSPOT VS MAKE TABLE -->
+      <div class="part-block" style="margin-top:28px;">
+        <div class="part-heading">
+          <h3>2. The 6 Make Words You Need to Know <span class="blue">(Plain-English Dictionary)</span></h3>
+          <span class="part-tag">Beginner Vocabulary</span>
+        </div>
+        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:12px;">
+          Before building or editing your first automation, learn these six everyday terms used inside Make&rsquo;s visual builder:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">Make Term</th>
+                <th style="width:42%;">Plain-English Meaning</th>
+                <th style="width:38%;">Real CSG Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Scenario</strong></td>
+                <td>The complete automated workflow from start to finish (all connected bubbles saved together on one canvas).</td>
+                <td>The &ldquo;CSG Student Lead Intake&rdquo; scenario that moves new leads from a spreadsheet into HubSpot.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Trigger</strong></td>
+                <td>The very first bubble on the left. It watches for a specific event or schedule to start the scenario.</td>
+                <td><code class="ui-path">Watch New Rows</code> in Google Sheets/Excel, or <em>Every Friday at 9:00 AM</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Module (Action)</strong></td>
+                <td>Every bubble after the Trigger. Each module performs one concrete job inside an app.</td>
+                <td><code class="ui-path">Create or Update a Contact</code> in HubSpot, or <code class="ui-path">Upload a File</code> in Box.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Mapping</strong></td>
+                <td>Dragging a colored data tag from an earlier bubble into a form field of a later bubble so data flows between apps.</td>
+                <td>Dragging the <em>Work Email</em> tag from the Excel bubble into HubSpot&rsquo;s <em>Email</em> box.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Filter</strong></td>
+                <td>A gatekeeper rule placed on the dotted line between two bubbles. Data passes only if it meets your condition.</td>
+                <td>Only continue if <em>Email Domain</em> does not contain <code class="ui-path">gmail.com</code> or <code class="ui-path">yahoo.com</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Router</strong></td>
+                <td>A fork in the road that splits one workflow into two or more separate branches based on conditions.</td>
+                <td><strong>Branch A:</strong> Cold outreach &rarr; create Touch 1 Task. <strong>Branch B:</strong> Warm intro &rarr; send immediate email.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WHEN TO USE HUBSPOT VS MAKE -->
       <div class="part-block">
         <div class="part-heading">
-          <h3>Part A &mdash; Core Architecture <span class="blue">&amp; Connection Rules</span></h3>
-          <span class="part-tag">OAuth &bull; Company-First &bull; Error Handling</span>
+          <h3>3. When Should CSG Use <span class="blue">HubSpot Workflows vs. Make?</span></h3>
+          <span class="part-tag">Decision Guide</span>
+        </div>
+        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:12px;">
+          HubSpot has its own built-in automation tool (<code class="ui-path">Automations &gt; Workflows</code>). Use this simple rule of thumb to decide which tool to use:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36%;">What You Want to Automate</th>
+                <th style="width:18%;">Best Tool</th>
+                <th style="width:46%;">Why?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Send an email after someone submits a native HubSpot website form</td>
+                <td><span class="pill-optional">HubSpot Native</span></td>
+                <td>Both the form and email live inside HubSpot&mdash;no bridge needed.</td>
+              </tr>
+              <tr>
+                <td>Alert the VP of Operations when a Client Health Score turns Yellow or Red</td>
+                <td><span class="pill-optional">HubSpot Native</span></td>
+                <td>Internal CRM property change triggering an internal task/alert.</td>
+              </tr>
+              <tr>
+                <td>Import student leads from a Google Form, Excel Online, or Google Sheet</td>
+                <td><span class="pill-core">Make</span></td>
+                <td>HubSpot cannot watch external spreadsheets or create linked Company + Contact pairs from form rows automatically.</td>
+              </tr>
+              <tr>
+                <td>Create a Box folder or generate a Word / PandaDoc Engagement Letter when a Deal is won</td>
+                <td><span class="pill-core">Make</span></td>
+                <td>Connects HubSpot Deal data to external file storage and document templates.</td>
+              </tr>
+              <tr>
+                <td>Post a Friday Client Health Digest to Slack/Email across all active companies</td>
+                <td><span class="pill-core">Make</span></td>
+                <td>Searches multiple CRM records, combines them into one clean message, and sends externally.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PART B: STEP-BY-STEP CONNECTION, STORAGE & CORE AUTOMATION CARDS -->
+      <div class="part-block">
+        <div class="part-heading">
+          <h3>4. Step-by-Step Setup <span class="blue">&amp; Core CSG Automations</span></h3>
+          <span class="part-tag">Connect &bull; Store &bull; Sync Leads</span>
         </div>
 
+        <!-- CARD 1: CONNECT HUBSPOT TO MAKE -->
         <article class="howto-card">
           <div class="howto-header" onclick="toggleCard(this)">
             <div>
-              <span class="howto-kicker">Foundation &bull; Account Governance &amp; Security</span>
-              <h4>1. Make Connections, OAuth 2.0 Scopes &amp; Team-Account Rule</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Ensure Make scenarios never break at the end of a semester when student leads graduate.</p>
+              <span class="howto-kicker">Step 1 &bull; Account Setup &amp; Pre-Launch Safety Routine</span>
+              <h4>How to Connect HubSpot to Make (Click-by-Click Walkthrough)</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Link HubSpot CRM (and Google Sheets/Excel/Box) to Make without copying API passwords or breaking handovers.</p>
             </div>
             <span class="toggle-icon">&minus;</span>
           </div>
           <div class="howto-body">
+            <p class="howto-why">
+              <strong>What this does:</strong> Linking an external app in Make is called creating a <strong>Connection</strong>. You do not need complicated API keys or code&mdash;Make uses a standard one-click login pop-up (<strong>OAuth</strong>), just like signing into a website with Google.
+            </p>
+            <div class="step-subhead">1. Connect HubSpot &amp; Other CSG Apps</div>
             <ol class="howto-steps">
-              <li><strong>Always Use Shared CSG Service Accounts:</strong> Never authenticate HubSpot, Google Workspace, Microsoft 365, or Box inside Make using a personal student login. Always connect via the shared CSG Operations account so scenarios survive Week 13/14 handovers.</li>
-              <li><strong>Required HubSpot OAuth Scopes:</strong> When authorizing the HubSpot CRM app in Make, verify read/write scopes for <code class="ui-path">crm.objects.contacts</code>, <code class="ui-path">crm.objects.companies</code>, <code class="ui-path">crm.objects.deals</code>, and <code class="ui-path">crm.schemas</code>.</li>
-              <li><strong>Attach Error Handlers:</strong> Add an <strong>Ignore</strong> or <strong>Break</strong> error handler (plus a Slack/Email notification to the Operations Director) on every HubSpot write module so malformed form inputs never halt the entire queue.</li>
+              <li><strong>Log In &amp; Open Scenarios:</strong> Sign in at <code class="ui-path">make.com</code> using the shared CSG Operations credentials. In the left sidebar, click <code class="ui-path">Scenarios</code> and click <strong>+ Create a new scenario</strong> in the top-right corner.</li>
+              <li><strong>Add Your First HubSpot Bubble:</strong> Click the large <strong>+</strong> circle in the center of the white canvas, type <strong>HubSpot CRM</strong>, and pick any action (for example, <code class="ui-path">Create or Update a Contact</code>).</li>
+              <li><strong>Click &ldquo;Add&rdquo; Next to Connection:</strong> At the top of the bubble settings box next to <em>Connection</em>, click <strong>Add</strong>, name it <code class="ui-path">CSG HubSpot Production</code>, and click <strong>Save</strong>.</li>
+              <li><strong>Sign In via the Pop-Up Window:</strong> Sign in with the shared CSG HubSpot admin account, select the <strong>Cougar Strategy Group</strong> portal, and click <strong>Connect app</strong> (grants read/write OAuth permissions for Contacts, Companies, Deals, and Properties).</li>
+              <li><strong>Repeat Once for Other Apps:</strong> Connect Google Sheets/Excel, Box, or Slack the exact same way. Once saved, any future scenario can reuse the connection from the dropdown menu.</li>
+            </ol>
+            <div class="step-subhead">2. Mandatory Pre-Launch Safety Routine (&ldquo;Run Once&rdquo; Test)</div>
+            <ol class="howto-steps">
+              <li>Keep the scenario switch at the bottom-left set to <strong>OFF</strong>.</li>
+              <li>Submit one clearly labeled test entry (e.g., <code class="ui-path">test@example-csg.org</code> / Company: <code class="ui-path">Test Co CSG</code>).</li>
+              <li>Click the big blue <strong>Run once</strong> button in the bottom-left corner of Make and watch green checkmarks appear above each bubble.</li>
+              <li>Open HubSpot CRM to confirm the Company and Contact were created cleanly and linked together, then delete the test record and toggle the scenario to <strong>ON</strong>.</li>
             </ol>
             <div class="troubleshoot-tip">
-              <strong>Pre-Launch Rule:</strong> Always run <strong>Run Once</strong> with a test record (e.g., <code class="ui-path">test@example-csg.org</code>), verify the Company-Contact association in HubSpot, and delete the test record before toggling the scenario to <strong>ON</strong>.
+              <strong>Semester Handover Protection:</strong> Never use a personal student login for live connections&mdash;when seniors graduate in Week 13/14, personal logins expire and stop every scenario.
             </div>
           </div>
         </article>
 
-        <!-- STORAGE ARCHITECTURE: TEAMS VS BOX -->
+        <!-- CARD 2: CLOUD STORAGE & DOCUMENT GENERATORS -->
         <article class="howto-card">
           <div class="howto-header" onclick="toggleCard(this)">
             <div>
-              <span class="howto-kicker">Storage Architecture &bull; Current vs. Next Semester</span>
-              <h4>2. Cloud File Storage: Microsoft Teams (Current) vs. Box (Next Semester)</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Route generated client folders, engagement letters, and research briefs to the right institutional repository.</p>
+              <span class="howto-kicker">Step 2 &bull; Microsoft Teams vs. BYU Box &amp; Document Templates</span>
+              <h4>Cloud Storage &amp; Document Generators in Make</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically generate client folders, research briefs, or Engagement Letters and store them in Teams or Box.</p>
             </div>
             <span class="toggle-icon">&minus;</span>
           </div>
           <div class="howto-body">
+            <p class="howto-why">
+              <strong>How file automation works:</strong> When CSG automates client folders or Engagement Letters, Make pairs a <strong>Document Generator</strong> (which builds the file) with an <strong>Institutional Cloud Storage</strong> app (which files and shares it).
+            </p>
+            <div class="step-subhead">1. Where Files Are Stored: Microsoft Teams vs. BYU Box</div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Repository</th>
-                    <th>Timeline</th>
-                    <th>Primary Use Case</th>
-                    <th>Key Make Modules</th>
+                    <th style="width:24%;">Storage Platform</th>
+                    <th style="width:18%;">CSG Status</th>
+                    <th style="width:32%;">Best Used For</th>
+                    <th style="width:26%;">Make Bubbles to Use</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>Microsoft Teams / SharePoint</strong></td>
-                    <td>Current Semester</td>
-                    <td>Active client project channels, internal working drafts, and deliverable review</td>
-                    <td><code class="ui-path">Microsoft 365 Excel</code>, <code class="ui-path">SharePoint: Upload a File</code>, <code class="ui-path">Teams: Post a Message</code></td>
+                    <td><span class="pill-core">Current Semester</span></td>
+                    <td>Active project team channels, working drafts, and Excel Online trackers</td>
+                    <td><code class="ui-path">Microsoft 365 Excel</code>, <code class="ui-path">SharePoint: Upload a File</code></td>
                   </tr>
                   <tr>
                     <td><strong>Box (BYU Enterprise)</strong></td>
-                    <td>Next Semester (Migration Target)</td>
+                    <td><span class="pill-optional">Next Semester Target</span></td>
                     <td>Permanent client project folders, signed Engagement Letters, and semester archives</td>
                     <td><code class="ui-path">Box: Create a Folder</code>, <code class="ui-path">Box: Upload a File</code>, <code class="ui-path">Box: Create a Shared Link</code></td>
                   </tr>
@@ -2158,407 +2311,197 @@
               </table>
             </div>
             <div class="troubleshoot-tip">
-              <strong>2-Step Generator Rule &amp; BYU Box Check:</strong> Box is a file repository, not a document template engine&mdash;always place a <strong>Document Generator module</strong> (PandaDoc, Word Templates, or Google Docs) <em>before</em> <code class="ui-path">Box: Upload a File</code>, and verify the BYU Box OAuth token before Week 1 begins.
+              <strong>Important 2-Step Rule for Box:</strong> Box is a storage cabinet, not a document editor. To create a formatted Engagement Letter or report in Box, always put a <strong>Document Generator bubble</strong> (PandaDoc, Word Templates, or Google Docs) <em>first</em> to build the file, and put <code class="ui-path">Box: Upload a File</code> <em>second</em> to save it. Verify the BYU Box Connection before Week 1 begins.
             </div>
-          </div>
-        </article>
 
-        <!-- DOCUMENT GENERATORS -->
-        <article class="howto-card">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Content &amp; Document Automation &bull; 6 Alternatives</span>
-              <h4>3. Automated Document &amp; Content Generators in Make</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Choose the right Make module to generate research briefs, Engagement Letters, PDFs, or pitch decks from CRM data.</p>
-            </div>
-            <span class="toggle-icon">&minus;</span>
-          </div>
-          <div class="howto-body">
+            <div class="step-subhead">2. Choosing a Document Generator in Make</div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Tool / App</th>
-                    <th>Best CSG Use Case</th>
-                    <th>Core Make Modules</th>
-                    <th>Key Advantage</th>
+                    <th style="width:24%;">Generator App</th>
+                    <th style="width:32%;">Best CSG Use Case</th>
+                    <th style="width:44%;">Why Choose It?</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Notion</strong></td>
-                    <td>Internal lead research briefs &amp; SOP knowledge bases</td>
-                    <td><code class="ui-path">Create a Database Item</code>, <code class="ui-path">Append a Page Content</code></td>
-                    <td>Structured database entries with status tags instead of loose files</td>
+                    <td><strong>PandaDoc</strong></td>
+                    <td>Engagement Letters, proposals &amp; NDAs needing e-signatures</td>
+                    <td>Fills templates with HubSpot data, sends for digital signature, and returns the signed PDF.</td>
                   </tr>
                   <tr>
                     <td><strong>Microsoft Word Templates</strong></td>
-                    <td>Standard <code class="ui-path">.docx</code> reports, memos &amp; letters</td>
-                    <td><code class="ui-path">Fill out a document</code> (supports loops &amp; conditions)</td>
-                    <td>Native Make app; outputs clean <code class="ui-path">.docx</code> directly to SharePoint/Box</td>
+                    <td>Standard <code class="ui-path">.docx</code> consulting memos &amp; letters</td>
+                    <td>Built directly into Make with no extra account login; saves clean <code class="ui-path">.docx</code> files to SharePoint or Box.</td>
                   </tr>
                   <tr>
-                    <td><strong>PandaDoc</strong></td>
-                    <td>Proposals, Engagement Letters &amp; NDAs with e-signature</td>
-                    <td><code class="ui-path">Create a Document</code>, <code class="ui-path">Send a Document</code>, <code class="ui-path">Watch Documents</code></td>
-                    <td>Automates template fill, e-signature routing, and signed PDF return</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CraftMyPDF</strong></td>
-                    <td>Pixel-accurate PDFs, certificates &amp; one-pagers</td>
-                    <td><code class="ui-path">Fill a PDF Document</code>, <code class="ui-path">Download a PDF</code></td>
-                    <td>Drag-and-drop visual editor prevents layout shifts on export</td>
-                  </tr>
-                  <tr>
-                    <td><strong>PDF.co</strong></td>
-                    <td>HTML-to-PDF conversion, merging &amp; OCR extraction</td>
-                    <td><code class="ui-path">Convert HTML to PDF</code>, <code class="ui-path">PDF Merger</code></td>
-                    <td>Ideal for turning automated HTML summaries into clean PDFs</td>
+                    <td><strong>Notion</strong></td>
+                    <td>Internal lead research briefs &amp; student SOPs</td>
+                    <td>Creates structured database pages with status tags instead of loose documents.</td>
                   </tr>
                   <tr>
                     <td><strong>Google Slides</strong></td>
                     <td>Client pitch decks &amp; diagnostic readout templates</td>
-                    <td><code class="ui-path">Create a Presentation From a Template</code>, <code class="ui-path">Refresh a Chart</code></td>
-                    <td>Replaces <code class="ui-path">{{placeholders}}</code> and updates linked charts automatically</td>
+                    <td>Replaces <code class="ui-path">{{placeholders}}</code> across slides and refreshes linked charts automatically.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CraftMyPDF / PDF.co</strong></td>
+                    <td>Fixed-layout one-pagers, certificates &amp; PDF merging</td>
+                    <td>Prevents formatting shifts when exporting clean PDF handouts.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </article>
-      </div>
 
-      <!-- PART B: CORE WORKFLOW - STUDENT LEAD INTAKE -->
-      <div class="part-block">
-        <div class="part-heading">
-          <h3>Part B &mdash; Flagship Scenario: <span class="blue">Student Lead Intake &amp; CRM Sync</span></h3>
-          <span class="part-tag">Intake Form &bull; Company + Contact &bull; Cadence Router</span>
-        </div>
-
+        <!-- CARD 3: FLAGSHIP SCENARIO - STUDENT LEAD INTAKE -->
         <article class="howto-card">
           <div class="howto-header" onclick="toggleCard(this)">
             <div>
-              <span class="howto-kicker">Core Scenario #1 &bull; Research Form &rarr; HubSpot Company &amp; Contact</span>
-              <h4>4-Step Student Lead Intake Automation (Zero Data-Loss Mapping)</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Turn a student&rsquo;s LinkedIn/company research form submission into a linked HubSpot Company + Contact, research note, and Touch 1 outreach task.</p>
+              <span class="howto-kicker">Step 3 &bull; CSG&rsquo;s Flagship 4-Bubble Scenario</span>
+              <h4>Student Lead Intake &amp; HubSpot CRM Sync (Zero Data-Loss Mapping)</h4>
+              <p class="howto-goal"><strong>What do I want to do?</strong> Turn a student&rsquo;s lead research form row into a linked HubSpot Company + Contact, pinned research note, and Touch 1 outreach task.</p>
             </div>
             <span class="toggle-icon">&minus;</span>
           </div>
           <div class="howto-body">
+            <p class="howto-why">
+              <strong>How it runs:</strong> Whenever a CSG student researches a prospective client on LinkedIn and submits the internal Lead Intake Form (saving into Google Sheets or Excel Online), Make runs this 4-bubble scenario automatically:
+            </p>
             <ol class="howto-steps">
-              <li><strong>Step 1 &mdash; Trigger (<code class="ui-path">Google Sheets / Microsoft Excel: Watch New Rows</code>):</strong> Fires whenever a CSG student submits the internal Lead Intake Form (capturing Contact Name, Work Email, Company Domain, Student Lead Owner, Credentials, Lead Score, Outreach Round, Personalization Hook, and Outreach Mode).</li>
-              <li><strong>Step 2 &mdash; Free-Email Filter + Company Upsert (<code class="ui-path">HubSpot CRM: Create or Update a Company</code>):</strong> Uses a Make filter (<code class="ui-path">Domain does not contain gmail.com / yahoo.com / hotmail.com</code>) so personal emails never overwrite shared records, then upserts the Company using <code class="ui-path">Company Domain Name</code>.</li>
-              <li><strong>Step 3 &mdash; Contact Upsert &amp; Association (<code class="ui-path">Create or Update a Contact</code> &rarr; <code class="ui-path">Create an Association</code>):</strong> Upserts the Contact by <code class="ui-path">Email</code>, maps all CSG custom properties, links the Contact to the Company ID from Step 2, and logs the Personalization Hook as a pinned Note.</li>
-              <li><strong>Step 4 &mdash; Cadence Router (<code class="ui-path">Router: Cold BYU Cadence vs. Warm Intro</code>):</strong>
+              <li><strong>Bubble 1 &mdash; Trigger (<code class="ui-path">Google Sheets / Excel: Watch New Rows</code>):</strong> Detects the new row submitted by the student (Company Name, Website Domain, Contact Name, Work Email, Student Lead Owner, Lead Score, Outreach Round, Personalization Hook, and Outreach Mode).</li>
+              <li><strong>Bubble 2 &mdash; Spam/Webmail Filter + Company Bubble (<code class="ui-path">HubSpot: Create or Update a Company</code>):</strong> A Filter blocks personal email domains (<code class="ui-path">gmail.com</code>, <code class="ui-path">yahoo.com</code>) so they never create fake companies. Otherwise, Make searches HubSpot by <em>Company Domain Name</em> and either creates or updates the Company.</li>
+              <li><strong>Bubble 3 &mdash; Contact Bubble + Link (<code class="ui-path">Create or Update a Contact</code> &rarr; <code class="ui-path">Create an Association</code>):</strong> Creates or updates the person using their <em>Work Email</em>, maps their Lead Score and Student Owner, links them to the Company from Bubble 2, and saves the Personalization Hook as a pinned Note.</li>
+              <li><strong>Bubble 4 &mdash; Router (<code class="ui-path">Cold Outreach vs. Warm Intro</code>):</strong>
                 <ul style="margin-top:6px; padding-left:20px;">
-                  <li><strong>Route A &mdash; Cold Research Lead (Default):</strong> Creates a HubSpot Task assigned to the Student Owner for <strong>Touch 1</strong> aligned with CSG&rsquo;s allowed outreach windows (Thursday 5&ndash;9 PM MT or Saturday; never Sunday).</li>
-                  <li><strong>Route B &mdash; Warm Intro / Event Contact:</strong> Sends the pre-approved personalized follow-up email immediately and updates <code class="ui-path">Lead Status = Attempted to Contact</code>.</li>
+                  <li><strong>Branch A (Cold Research Lead &mdash; Default):</strong> Creates a HubSpot Task assigned to the Student Owner for <strong>Touch 1</strong> scheduled during CSG&rsquo;s approved outreach windows (Thursday 5&ndash;9 PM MT or Saturday; never Sunday).</li>
+                  <li><strong>Branch B (Warm Intro / Event Contact):</strong> Sends the pre-approved personalized follow-up email immediately and updates <code class="ui-path">Lead Status = Attempted to Contact</code>.</li>
                 </ul>
               </li>
             </ol>
 
+            <div class="step-subhead">Field-Mapping Guardrail Table (Zero Data-Loss Check)</div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Intake Form Field</th>
-                    <th>HubSpot Object &amp; Property</th>
-                    <th>Mapping Rule / Guardrail</th>
+                    <th style="width:28%;">Intake Form Column</th>
+                    <th style="width:32%;">HubSpot Object &amp; Field</th>
+                    <th style="width:40%;">Protection Rule</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Company Name &amp; Website Domain</td>
+                    <td>Company Name &amp; Domain</td>
                     <td>Company &rarr; <code class="ui-path">name</code>, <code class="ui-path">domain</code></td>
-                    <td>Primary deduplication key; skip if domain is a free webmail provider</td>
+                    <td>Deduplicates by domain; skips free webmail providers</td>
                   </tr>
                   <tr>
                     <td>First Name, Last Name, Work Email</td>
                     <td>Contact &rarr; <code class="ui-path">firstname</code>, <code class="ui-path">lastname</code>, <code class="ui-path">email</code></td>
-                    <td>Primary Contact deduplication key</td>
+                    <td>Deduplicates by email; keeps non-marketing flag intact</td>
                   </tr>
                   <tr>
                     <td>Student Lead Owner</td>
                     <td>Contact &amp; Company &rarr; <code class="ui-path">hubspot_owner_id</code></td>
-                    <td>Maps student name/email to active HubSpot User ID</td>
+                    <td>Assigns ownership to the researching CSG student</td>
                   </tr>
                   <tr>
                     <td>Credentials, Lead Score &amp; Round</td>
                     <td>Contact &rarr; <code class="ui-path">credentials</code>, <code class="ui-path">csg_lead_score</code>, <code class="ui-path">outreach_round</code></td>
-                    <td>Enforces 10-factor scoring &amp; cohort tracking from day one</td>
+                    <td>Preserves CSG&rsquo;s 10-factor lead scoring rubric</td>
                   </tr>
                   <tr>
                     <td>Personalization Hook</td>
-                    <td>Engagement &rarr; <code class="ui-path">Pinned Note</code> (or Notion/Docs brief)</td>
-                    <td>Prevents overwriting existing notes on repeat updates</td>
+                    <td>Engagement &rarr; <code class="ui-path">Pinned Note</code></td>
+                    <td>Appends as a new note instead of overwriting older notes</td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge video">Academy</span> <a href="https://academy.make.com/" target="_blank" rel="noopener">Make Academy: Foundation &amp; Router Modules</a></li>
-                <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/app/hubspot-crm" target="_blank" rel="noopener">Make Help: HubSpot CRM Contacts, Companies &amp; Associations</a></li>
-              </ul>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- PART C: EXPANSION PLAYBOOK (7 WORKFLOWS) -->
+      <!-- PART C: 7 MORE WORKFLOWS & QUICK-START CHECKLIST -->
       <div class="part-block" style="margin-bottom:0;">
         <div class="part-heading">
-          <h3>Part C &mdash; More CSG Workflows You Can Automate with Make <span class="blue">(Expansion Playbook)</span></h3>
-          <span class="part-tag">7 Ready-to-Build Scenarios</span>
+          <h3>5. More CSG Workflows You Can Build in Make <span class="blue">&amp; Quick-Start Checklist</span></h3>
+          <span class="part-tag">7 Expansion Ideas &bull; Semester Handover</span>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Workflow</th>
-                <th>Trigger</th>
-                <th>Connected Apps</th>
-                <th>Priority</th>
+                <th style="width:5%;">#</th>
+                <th style="width:27%;">Automation Idea</th>
+                <th style="width:24%;">What Starts It (Trigger)</th>
+                <th style="width:44%;">What Make Does Automatically</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1</strong></td>
-                <td>Paul Godfrey Discovery Call &amp; Calendar Sync</td>
-                <td>Calendar Event Booked</td>
-                <td>Google/Outlook Calendar &rarr; HubSpot CRM &rarr; Slack</td>
-                <td><span class="pill-core">High</span></td>
+                <td><strong>Paul Godfrey Discovery Call Sync</strong></td>
+                <td>Calendar event booked with <code class="ui-path">CSG</code> or <code class="ui-path">Bedrock</code></td>
+                <td>Updates Contact status to <code class="ui-path">In Progress</code> in HubSpot and sends a 24-hour prep reminder to the Student Lead Owner.</td>
               </tr>
               <tr>
                 <td><strong>2</strong></td>
-                <td>Won-Deal Kickoff &amp; Engagement Letter Generator</td>
-                <td>Deal &rarr; <code class="ui-path">Closed Won</code></td>
-                <td>HubSpot CRM &rarr; PandaDoc/Word/Docs &rarr; Box</td>
-                <td><span class="pill-core">High</span></td>
+                <td><strong>Won-Deal Kickoff &amp; Engagement Letter</strong></td>
+                <td>HubSpot Deal moves to <code class="ui-path">Closed Won</code></td>
+                <td>Creates a Box client folder, generates an Engagement Letter in PandaDoc/Word, uploads it, and pins the Box link in HubSpot.</td>
               </tr>
               <tr>
                 <td><strong>3</strong></td>
-                <td>Weekly Client Health &amp; Risk Digest</td>
-                <td>Every Friday 9:00 AM MT</td>
-                <td>HubSpot CRM &rarr; Text Aggregator &rarr; Slack/Email</td>
-                <td><span class="pill-optional">Medium</span></td>
+                <td><strong>Weekly Client Health Digest</strong></td>
+                <td>Every Friday at 9:00 AM MT</td>
+                <td>Collects all active client Health Scores from HubSpot (putting Yellow/Red clients at the top) and posts to Slack/Email.</td>
               </tr>
               <tr>
                 <td><strong>4</strong></td>
-                <td>Post-Project NPS Promoter &amp; Testimonial Router</td>
-                <td>NPS Property Updated</td>
-                <td>HubSpot CRM &rarr; Router &rarr; Gmail &amp; Slack</td>
-                <td><span class="pill-optional">Medium</span></td>
+                <td><strong>NPS Testimonial Router</strong></td>
+                <td>Client submits an NPS survey score</td>
+                <td>If score &ge; 9, drafts a thank-you email requesting a website quote; if score &le; 6, alerts the Operations Director immediately.</td>
               </tr>
               <tr>
                 <td><strong>5</strong></td>
-                <td>LinkedIn Win Spotlight &amp; Case Study Drafter</td>
-                <td>Deal Completed / Quote Approved</td>
-                <td>HubSpot CRM &rarr; OpenAI/Claude &rarr; HubSpot Social</td>
-                <td><span class="pill-optional">Low</span></td>
+                <td><strong>LinkedIn Win Spotlight Drafter</strong></td>
+                <td>Deal completed or quote approved</td>
+                <td>Uses AI to draft a 150-word anonymized LinkedIn case-study post in HubSpot Social for Marketing review.</td>
               </tr>
               <tr>
                 <td><strong>6</strong></td>
-                <td>Stale Deal &amp; Overdue Task Escalation</td>
-                <td>Every Monday 8:00 AM MT</td>
-                <td>HubSpot CRM &rarr; HubSpot Tasks &amp; Slack</td>
-                <td><span class="pill-core">High</span></td>
+                <td><strong>Stale Deal Follow-Up Alert</strong></td>
+                <td>Every Monday at 8:00 AM MT</td>
+                <td>Finds Deals stuck in the same stage for &gt; 14 days and creates a 48-hour follow-up task for the Deal Owner.</td>
               </tr>
               <tr>
                 <td><strong>7</strong></td>
-                <td>End-of-Semester Archive &amp; Handover Generator</td>
-                <td>Week 13/14 Webhook</td>
-                <td>HubSpot CRM &rarr; Google Sheets &amp; Box</td>
-                <td><span class="pill-optional">Medium</span></td>
+                <td><strong>End-of-Semester Handover Archive</strong></td>
+                <td>Manual trigger in Week 13/14</td>
+                <td>Exports active Deals, Health Scores, NPS feedback, and nurture leads into Google Sheets and Box for next semester&rsquo;s team.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- EXPANSION WORKFLOW #1 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #1 &bull; Sales Hub &rarr; Calendar &amp; Prep Alert</span>
-              <h4>1. Paul Godfrey Discovery Call &amp; Calendar Sync</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically update HubSpot when a 15-minute Discovery Call with Paul Godfrey is booked and alert the student owner 24 hours prior.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">Google / Microsoft 365 Calendar: Watch Events</code>):</strong> Filters for new calendar bookings containing <code class="ui-path">CSG</code> or <code class="ui-path">Bedrock</code> in the event title.</li>
-              <li><strong>Match Prospect (<code class="ui-path">HubSpot CRM: Search Contacts</code>):</strong> Looks up the external attendee&rsquo;s email address, updates <code class="ui-path">Lead Status = In Progress</code>, and logs the Discovery Call on the Contact and Deal timeline.</li>
-              <li><strong>24-Hour Prep Reminder (<code class="ui-path">Slack / Email + HubSpot Task</code>):</strong> Notifies the assigned Student Lead Owner to verify the Bedrock proposal numbers and Company brief before the call.</li>
-            </ol>
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/app/google-calendar" target="_blank" rel="noopener">Make Help: Calendar Event Triggers &amp; Attendee Filters</a></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #2 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #2 &bull; Sales Hub &rarr; Box &amp; Document Generator</span>
-              <h4>2. Won-Deal Kickoff &amp; Engagement Letter Generator (Box + PandaDoc / Word / Docs)</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically create a client folder in Box, generate a tailored Engagement Letter, and write the permanent Box Shared Link back to HubSpot when a Deal closes.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">HubSpot CRM: Watch Deals</code>):</strong> Fires when a Deal moves into <code class="ui-path">Closed Won</code> (or <code class="ui-path">Contract / Engagement Letter</code>).</li>
-              <li><strong>Create Client Folder (<code class="ui-path">Box: Create a Folder</code>):</strong> Creates a standardized folder inside the central CSG Projects directory (e.g., <code class="ui-path">[Semester] - [Company Name]</code>). <em>(Current-semester fallback: Google Drive until Box migration goes live.)</em></li>
-              <li><strong>Step A &mdash; Generate Engagement Letter:</strong> Pulls scope, 3 project phases, fee, and client contact details from HubSpot Deal properties/notes into <strong>PandaDoc</strong> (for e-signature), <strong>Microsoft Word Templates</strong> (<code class="ui-path">.docx</code>), or <strong>Google Docs</strong>.</li>
-              <li><strong>Step B &mdash; Archive &amp; Link in Box (<code class="ui-path">Box: Upload a File</code> + <code class="ui-path">Box: Create a Shared Link</code>):</strong> Saves the generated file into the new Box client folder, generates a shared URL, and writes it automatically into a pinned <strong>HubSpot Deal Note</strong> (plus creates a Kickoff Task for the Student Project Lead).</li>
-            </ol>
-            <div class="troubleshoot-tip">
-              <strong>Box Reminder:</strong> Because Box is a file repository rather than a document template engine, always keep the <strong>Generator module</strong> (PandaDoc / Word / Docs) before <code class="ui-path">Box: Upload a File</code>, and verify your <strong>BYU Box OAuth connection</strong> at the start of the semester.
-            </div>
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/app/box" target="_blank" rel="noopener">Make Help: Box Folder Creation, Uploads &amp; Shared Links</a></li>
-                <li><span class="badge video">Academy</span> <a href="https://academy.make.com/" target="_blank" rel="noopener">Make Academy: Multi-Step Document &amp; File Routing</a></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #3 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #3 &bull; Service Hub &rarr; Slack / Email Digest</span>
-              <h4>3. Weekly Client Health &amp; Risk Digest</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically compile every active client&rsquo;s Health Score and Milestone Status every Friday morning for Paul Godfrey and the Operations Director.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">Schedule: Every Friday at 9:00 AM MT</code>):</strong> Runs weekly ahead of CSG leadership standups.</li>
-              <li><strong>Search Active Clients (<code class="ui-path">HubSpot CRM: Search Companies</code>):</strong> Filters for all Companies with an active semester engagement, pulling <code class="ui-path">CSG Client Health Score</code>, <code class="ui-path">Project Milestone Status</code>, and <code class="ui-path">Company Owner</code>.</li>
-              <li><strong>Format Summary (<code class="ui-path">Text Aggregator</code>):</strong> Groups accounts by status (highlighting any <strong>Yellow - At Risk</strong> or <strong>Red - Critical</strong> clients at the top).</li>
-              <li><strong>Deliver Digest (<code class="ui-path">Slack: Send a Message</code> or <code class="ui-path">Gmail / Microsoft 365 Email</code>):</strong> Posts the formatted digest to the CSG Leadership channel and emails Faculty Advisor Paul Godfrey.</li>
-            </ol>
-            <div class="troubleshoot-tip">
-              <strong>Data Hygiene Tip:</strong> Remind student project leads to update their client&rsquo;s <code class="ui-path">CSG Client Health Score</code> every Thursday evening so Friday&rsquo;s digest reflects current status.
-            </div>
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/tools/text-aggregator" target="_blank" rel="noopener">Make Help: Using Text Aggregator for Weekly Digests</a></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #4 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #4 &bull; Service Hub &rarr; Marketing &amp; Slack</span>
-              <h4>4. Post-Project NPS Promoter &amp; Testimonial Router</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Automatically notify Marketing when a client submits an NPS score of 9 or 10 and draft a thank-you email requesting a website quote.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">HubSpot CRM: Watch Contacts</code>):</strong> Fires when <code class="ui-path">Last NPS Survey Rating</code> is updated.</li>
-              <li><strong>Router Filter (<code class="ui-path">Score &ge; 9</code> vs. <code class="ui-path">Score &le; 6</code>):</strong>
-                <ul style="margin-top:6px; padding-left:20px;">
-                  <li><strong>Promoter Path (&ge; 9):</strong> Creates a Gmail draft from the Marketing/CS Lead asking permission to publish their feedback quote on the CSG website and notifies the Marketing Slack channel.</li>
-                  <li><strong>Detractor Path (&le; 6):</strong> Immediately alerts the Operations Director and creates a high-priority follow-up Task in HubSpot.</li>
-                </ul>
-              </li>
-            </ol>
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge">Make Docs</span> <a href="https://www.make.com/en/help/modules/router" target="_blank" rel="noopener">Make Help: Filtering &amp; Routing Conditional Paths</a></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #5 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #5 &bull; CRM &rarr; AI Draft &rarr; HubSpot Social</span>
-              <h4>5. LinkedIn Win Spotlight &amp; Case Study Drafter</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Turn closed projects or approved client testimonials into a draft LinkedIn post in HubSpot Social without starting from a blank page.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">HubSpot CRM: Watch Deals</code>):</strong> Fires when a Deal moves to <code class="ui-path">Closed Won</code> or a project completion property is checked (anonymizing confidential client details if NDA-restricted).</li>
-              <li><strong>Draft Post (<code class="ui-path">OpenAI / Claude Module</code>):</strong> Generates a concise 150-word LinkedIn spotlight following CSG&rsquo;s executive brand voice (problem &rarr; analytical approach &rarr; business impact).</li>
-              <li><strong>Queue for Review (<code class="ui-path">HubSpot Social: Create Draft Post</code> or <code class="ui-path">Slack Alert</code>):</strong> Saves the draft for the Marketing Lead to review, attach approved graphics, and schedule.</li>
-            </ol>
-            <div class="troubleshoot-tip">
-              <strong>Confidentiality Check:</strong> Never publish a client&rsquo;s company name or project metrics on LinkedIn until the client&rsquo;s executive sponsor has signed off in writing.
-            </div>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #6 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #6 &bull; Sales Hub &rarr; Pipeline Hygiene Alert</span>
-              <h4>6. Stale Deal &amp; Overdue Task Escalation</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Catch Deals that have sat in the same pipeline stage for more than 14 days without logged activity so warm prospects never go cold.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">Schedule: Every Monday at 8:00 AM MT</code>):</strong> Runs at the start of each week.</li>
-              <li><strong>Find Stale Deals (<code class="ui-path">HubSpot CRM: Search Deals</code>):</strong> Searches open Deals where <code class="ui-path">Time in Current Stage &gt; 14 days</code> (excluding <code class="ui-path">Closed Won</code> and <code class="ui-path">Closed Lost</code>).</li>
-              <li><strong>Assign Follow-Up (<code class="ui-path">HubSpot CRM: Create Task</code> + <code class="ui-path">Slack / Email</code>):</strong> Creates a 48-hour follow-up Task for the Deal Owner and pings the Sales Team Lead.</li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- EXPANSION WORKFLOW #7 -->
-        <article class="howto-card collapsed">
-          <div class="howto-header" onclick="toggleCard(this)">
-            <div>
-              <span class="howto-kicker">Expansion Workflow #7 &bull; Semester Transition &rarr; Sheets &amp; Box</span>
-              <h4>7. End-of-Semester Archive &amp; Handover Checklist Generator</h4>
-              <p class="howto-goal"><strong>What do I want to do?</strong> Export a clean end-of-semester snapshot of all active Deals, NPS scores, and open nurture leads into Box/Sheets before student seats rotate in Week 13/14.</p>
-            </div>
-            <span class="toggle-icon">+</span>
-          </div>
-          <div class="howto-body">
-            <ol class="howto-steps">
-              <li><strong>Trigger (<code class="ui-path">Custom Webhook</code> or <code class="ui-path">Scheduled Week 14 Date</code>):</strong> Triggered manually by the Operations Director during Week 13/14 handover.</li>
-              <li><strong>Pull Semester Records (<code class="ui-path">HubSpot CRM: Search Deals &amp; Contacts</code>):</strong> Exports current-semester Deals, client Health Scores, NPS feedback, and <code class="ui-path">Bad Timing / Nurture</code> contacts.</li>
-              <li><strong>Archive Snapshot (<code class="ui-path">Google Sheets: Add Rows</code> + <code class="ui-path">Box: Upload File</code>):</strong> Saves a permanent semester archive sheet into the CSG Operations folder in Box and generates a handover checklist Task for incoming student leads.</li>
-            </ol>
-            <div class="links-strip">
-              <div class="links-strip-title">Helpful Guides &amp; Academy Links</div>
-              <ul>
-                <li><span class="badge video">Academy</span> <a href="https://academy.make.com/" target="_blank" rel="noopener">Make Academy: Scheduling, Webhooks &amp; Data Exports</a></li>
-              </ul>
-            </div>
-          </div>
-        </article>
+        <div class="callout" style="margin-top:18px;">
+          <strong>Quick-Start &amp; Handover Checklist for CSG Make Builders:</strong>
+          <ol class="howto-steps" style="margin-top:8px; margin-bottom:0;">
+            <li>Log in with the shared <strong>CSG Operations account</strong> at <code class="ui-path">make.com</code> (never use a personal student login for live scenarios).</li>
+            <li>Complete the free 45-minute <strong>Make Basics</strong> course before building from scratch (<a href="https://academy.make.com/" target="_blank" rel="noopener" style="color:var(--csg-royal); font-weight:600;">Make Academy: Foundation, Filters &amp; Routers</a>).</li>
+            <li>Verify existing connections under <code class="ui-path">Connections</code> in the left Make sidebar (HubSpot CRM, Google Workspace / Microsoft 365, and Box) at the start of every semester.</li>
+            <li>Always test with <strong>Run once</strong> using a test record and verify the result inside HubSpot before switching any scenario to <strong>ON</strong>.</li>
+            <li>Record a <strong>2-minute Loom video</strong> whenever you build a new scenario and save the link in CSG&rsquo;s internal Knowledge Base for next semester&rsquo;s cohort.</li>
+          </ol>
+        </div>
       </div>
     </section>
+```[cite: 4, 5, 6, 7, 8, 9]
   </main>
 
   <footer class="editorial-footer">
